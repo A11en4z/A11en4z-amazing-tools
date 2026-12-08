@@ -6,11 +6,11 @@
 
 ### 来源
 
-本技能以 Google Gemini 编写的 `gemini-frontend-design` v1.0.0 为基础重新编写。原版随 AGY 的 DemoLab 插件分发，标注 Apache-2.0。[上游项目](https://github.com/google-gemini/demolab) · [上游许可证](skill/frontend-design/UPSTREAM-LICENSE)
+本技能以 `gemini-frontend-design` v1.0.0 为基础重新编写。原版随 AGY 的 DemoLab 插件分发，署名 Google Gemini，标注 Apache-2.0。[上游项目](https://github.com/google-gemini/demolab) · [上游许可证](skill/frontend-design/UPSTREAM-LICENSE)
 
 ### 为什么改
 
-原版强调根据用户和内容决定视觉方向，也要求查看实际渲染。它同时把固定字号档数、部分首屏构图和控件形式写进交付清单。品牌页、内容页和业务应用的任务不同，把这些具体手法当成通用要求，会限制模型根据实际需求做取舍。通用版将验收集中到用户能否读懂页面、找到操作并完成任务。
+原版强调根据用户和内容决定视觉方向，也要求查看实际渲染。它同时把固定字号档数、部分首屏构图和控件形式写进交付清单。品牌页、内容页和业务应用的任务不同，把这些具体手法当成通用要求，容易限制模型根据实际需求做取舍。通用版将验收集中到用户能否读懂页面、找到操作并完成任务。 现有页面实测仅覆盖园区巡检看板，跨场景效果仍未验证（UNVERIFIED）。
 
 ### 改了什么
 
