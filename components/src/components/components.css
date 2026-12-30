@@ -881,3 +881,247 @@
     padding: 12px 10px 14px;
   }
 }
+
+/* ---------- 液态玻璃 LiquidGlass (liquid-glass-react) ---------- */
+.at-liquid-glass-frame {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  vertical-align: middle;
+}
+.at-liquid-glass-frame > :not(.at-liquid-glass) {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  pointer-events: none;
+}
+.at-liquid-glass {
+  position: relative;
+  color: #fff;
+  font-family: var(--at-sans);
+}
+.at-liquid-glass-content {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #fff;
+  font: 600 13px/1.45 var(--at-sans);
+  text-align: left;
+}
+.at-liquid-glass-trigger {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.at-liquid-glass-trigger:focus-visible {
+  outline: 2px solid var(--at-focus);
+  outline-offset: 4px;
+}
+
+/* ---------- 弹簧布局 SpringLayout (motion) ---------- */
+.at-spring-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.at-spring-item {
+  border: 1px solid var(--at-ink);
+  border-radius: 12px;
+  background: var(--at-surface);
+  color: var(--at-ink);
+}
+.at-spring-item.is-open {
+  background: var(--at-surface-strong);
+  box-shadow: var(--at-shadow-sm);
+}
+.at-spring-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--at-ink);
+  font: 600 13.5px/1.3 var(--at-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.at-spring-trigger:hover {
+  background: rgba(24, 22, 17, 0.04);
+}
+.at-spring-trigger:focus-visible {
+  outline: 2px solid var(--at-focus);
+  outline-offset: -2px;
+}
+.at-spring-index {
+  color: var(--at-accent);
+  font: 600 11px/1 var(--at-mono);
+}
+.at-spring-title {
+  flex: 1;
+  min-width: 0;
+}
+.at-spring-meta {
+  padding: 3px 8px;
+  border: 1px solid var(--at-line);
+  border-radius: 999px;
+  color: var(--at-ink-soft);
+  font: 500 10.5px/1 var(--at-mono);
+  white-space: nowrap;
+}
+.at-spring-chevron {
+  display: inline-flex;
+  color: var(--at-ink-soft);
+}
+.at-spring-content-inner {
+  padding: 0 15px 14px;
+  color: var(--at-ink-soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* ---------- 动效控件 Animate UI (@animate-ui/react) ---------- */
+.at-switch-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+.at-switch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.at-switch-label {
+  color: var(--at-ink);
+  font: 700 13.5px/1.35 var(--at-sans);
+  cursor: pointer;
+}
+.at-switch-desc {
+  color: var(--at-ink-soft);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.at-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  padding: 3px;
+  border: 1px solid var(--at-ink);
+  border-radius: 999px;
+  background: var(--at-line-soft);
+  cursor: pointer;
+}
+.at-switch[data-state="checked"] {
+  background: var(--at-accent);
+}
+.at-switch:focus-visible {
+  outline: 2px solid var(--at-focus);
+  outline-offset: 2px;
+}
+.at-switch:disabled,
+.at-switch[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.at-switch-thumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--at-ink);
+  border-radius: 50%;
+  background: var(--at-surface-strong);
+  box-shadow: 1px 1px 0 rgba(24, 22, 17, 0.28);
+}
+.at-switch-thumb[data-state="checked"] {
+  transform: translateX(18px);
+}
+.at-async-btn {
+  min-width: 132px;
+}
+.at-async-btn[data-state="pending"] {
+  cursor: progress;
+}
+.at-async-btn[data-state="pending"]:disabled {
+  opacity: 0.86;
+}
+.at-async-btn[data-state="done"],
+.at-async-btn[data-state="done"]:hover:not(:disabled) {
+  background: var(--at-ok);
+  color: #fff;
+}
+.at-spin {
+  animation: at-spin 0.9s linear infinite;
+}
+@keyframes at-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 缓动曲线 BezierEasing (bezier-easing) ---------- */
+.at-bezier {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+.at-bezier-track {
+  position: relative;
+  height: 12px;
+  border: 1px solid var(--at-ink);
+  border-radius: 999px;
+  background: var(--at-paper);
+}
+.at-bezier-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--at-accent), #ff8a6b);
+}
+.at-bezier-fill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--at-ink);
+  border-radius: 50%;
+  background: var(--at-surface-strong);
+  box-shadow: 1px 1px 0 var(--at-ink);
+  transform: translate(50%, -50%);
+}
+.at-bezier-label {
+  color: var(--at-ink-soft);
+  font: 600 11px/1.4 var(--at-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-liquid-glass,
+  .at-liquid-glass * {
+    transition: none !important;
+  }
+  .at-spring-trigger,
+  .at-switch,
+  .at-switch-thumb,
+  .at-bezier-fill {
+    transition: none;
+  }
+  .at-spin {
+    animation: none;
+  }
+}

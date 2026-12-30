@@ -20,4 +20,4 @@
 
 ## 组件库
 
-[components](components/README.md) 将十个开源 React 组件库封装为统一风格的组件与实时演示站，覆盖消息弹窗、搜索面板、验证码、数字滚动、轮播图、拖拽排序、日历、文件上传、表格和气泡提示。在 `components/` 目录执行 `npm install` 与 `npm run dev` 即可启动演示站。
+[components](components/README.md) 将十四个开源 React 组件库封装为统一风格的组件与实时演示站，覆盖消息弹窗、搜索面板、验证码、数字滚动、轮播图、拖拽排序、日历、文件上传、表格、气泡提示、液态玻璃、弹簧布局、动效控件和缓动曲线。在 `components/` 目录执行 `npm install` 与 `npm run dev` 即可启动演示站。

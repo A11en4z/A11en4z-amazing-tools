@@ -72,7 +72,7 @@ export function App() {
         <div className="at-brand">
           <span className="at-brand-mark">AMAZING TOOLS</span>
           <span className="at-brand-title">组件工坊</span>
-          <span className="at-brand-sub">10 个开源组件 · 统一封装与演示</span>
+          <span className="at-brand-sub">14 个开源组件 · 统一封装与演示</span>
         </div>
         <nav className="at-nav" aria-label="组件目录">
           <ol className="at-nav-list">
