@@ -45,7 +45,7 @@
 | `shadcn-vue` | 2.9.0 | MIT | unovue/shadcn-vue | 10958 | 2026-12-30 | shadcn/ui 的 Vue 移植，复制粘贴式分发 | 谨慎，引入 Tailwind 体系 |
 | `@headlessui/vue` | 1.7.23 | MIT | tailwindlabs/headlessui | 28879 | 2026-04-13 | Tailwind 官方无样式组件 | 谨慎，半年未更新 |
 | `@tanstack/vue-virtual` | 3.14.6 | MIT | TanStack/virtual | 7276 | 2026-12-30 | 长列表虚拟滚动 | 收 |
-| `element-plus` | 2.14.10 | MIT | element-plus/element-plus | 27926 | 2026-12-30 | 整套组件库 | 收，早会系统前端已在用 |
+| `element-plus` | 2.14.10 | MIT | element-plus/element-plus | 27926 | 2026-12-30 | 整套组件库 | 收，成熟的一整套 Vue 组件库 |
 | `naive-ui` | 2.45.3 | MIT | tusen-ai/naive-ui | 18653 | 2026-11-14 | 整套组件库 | 收 |
 | `vuetify` | 4.4.3 | GitHub 显示 NOASSERTION | vuetifyjs/vuetify | 41062 | 2026-12-30 | 整套组件框架 | 谨慎，需读 LICENSE |
 | `primevue` | 5.0.7 | npm 显示 SEE LICENSE IN LICENSE.md | primefaces/primevue-nextchapter | 未查询 | 未查询 | 整套组件库 | 谨慎，自定义许可 |
@@ -55,5 +55,5 @@
 
 - 本清单只是候选收集，不进 `components/src/catalog.tsx`（catalog 条目必须挂 React demo 组件），不改 `package.json`、构建配置和现有 14 个组件。
 - 「收」表示许可证清晰、近期活跃、可以进入下一步评估；「谨慎」表示活跃度或许可需要先确认；「不收」表示当前不建议采用。
-- 动效方向如果要落到早会系统（Vue 3.4.38，无 React），`motion-v`、`@vueuse/motion`、`@formkit/auto-animate`、`animejs`、`lenis`、`v-wave` 都可以直接用；React 专用的 `liquid-glass-react`、`@animate-ui/react`、`motion/react` 不适用。
+- 动效方向如果要落到 Vue 3 项目（无 React），`motion-v`、`@vueuse/motion`、`@formkit/auto-animate`、`animejs`、`lenis`、`v-wave` 都可以直接用；React 专用的 `liquid-glass-react`、`@animate-ui/react`、`motion/react` 不适用。
 - 本清单未做的事：没有安装任何包，没有跑构建，没有验证任何组件的实际行为与体积。
