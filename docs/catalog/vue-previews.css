@@ -1,0 +1,207 @@
+/* 目录页 Vue 库卡片预览的局部样式（只作用于 .ct-card-preview 内部） */
+.ct-card-preview .vp-wrap {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  color: #2c2c2a;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.ct-card-preview .vp-caption {
+  color: #8a8370;
+  font: 600 8px/1 "Cascadia Code", "Consolas", monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ct-card-preview .vp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 6px;
+  border: 0.5px solid #d3d1c7;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.ct-card-preview .vp-panel-title {
+  color: #5f5e5a;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ct-card-preview .vp-autoanimate {
+  padding: 6px 9px;
+  gap: 4px;
+}
+
+.ct-card-preview .vp-autoanimate .vp-panel {
+  gap: 3px;
+  padding: 3px 5px;
+}
+
+.ct-card-preview .vp-autoanimate .vp-panel-title {
+  font-size: 8px;
+}
+
+.ct-card-preview .vp-autoanimate .vp-row {
+  padding: 3px 6px;
+}
+
+.ct-card-preview .vp-autoanimate .vp-caption {
+  font-size: 7.5px;
+}
+
+/* motion-v */
+.ct-card-preview .vp-motion {
+  align-items: center;
+}
+
+.ct-card-preview .vp-risk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #181611;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 2px 2px 0 #181611;
+  will-change: transform;
+}
+
+.ct-card-preview .vp-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: #534ab7;
+}
+
+.ct-card-preview .vp-risk-text {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* @vueuse/motion */
+.ct-card-preview .vp-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.ct-card-preview .vp-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 6px 7px;
+  border: 0.5px solid #d3d1c7;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.ct-card-preview .vp-metric-label {
+  color: #5f5e5a;
+  font-size: 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ct-card-preview .vp-metric-value {
+  color: #2c2c2a;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* auto-animate / v-wave */
+.ct-card-preview .vp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ct-card-preview .vp-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  overflow: hidden;
+  border: 0.5px solid #d3d1c7;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 10px;
+}
+
+.ct-card-preview .vp-row-main {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ct-card-preview .vp-chip {
+  flex: none;
+  padding: 1px 5px;
+  border: 0.5px solid #d3d1c7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #5f5e5a;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.ct-card-preview .vp-wave-row {
+  cursor: pointer;
+}
+
+/* animejs */
+.ct-card-preview .vp-anime-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ct-card-preview .vp-anime-rate {
+  color: #534ab7;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-card-preview .vp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 58px;
+  padding: 5px 7px;
+  border: 0.5px solid #d3d1c7;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.ct-card-preview .vp-bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, #7a70df, #534ab7);
+  transform-origin: bottom;
+}

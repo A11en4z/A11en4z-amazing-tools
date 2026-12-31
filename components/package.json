@@ -25,7 +25,8 @@
     "build": "tsc --noEmit && vite build",
     "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:previews": "vite build --config vite.previews.config.ts"
   },
   "peerDependencies": {
     "react": ">=18",
