@@ -67,7 +67,7 @@
         '<div class="vp-wrap vp-motion">' +
         '  <motion-div class="vp-risk" :animate="{ scale: on ? 1.06 : 1, x: on ? 10 : 0 }" :transition="{ type: \'spring\', stiffness: 300, damping: 14 }">' +
         '    <span class="vp-dot"></span>' +
-        '    <span class="vp-risk-text">{{ on ? \'风险项 · 已置顶，跟踪中\' : \'风险项 · 待确认\' }}</span>' +
+        '    <span class="vp-risk-text">{{ on ? \'今天中午吃牛肉面\' : \'下午去取快递\' }}</span>' +
         '  </motion-div>' +
         '  <div class="vp-caption">motion-v · spring</div>' +
         '</div>',
@@ -112,13 +112,13 @@
         '<div class="vp-wrap vp-vueuse">' +
         '  <div class="vp-metrics" :key="metricKey">' +
         '    <div class="vp-metric" v-motion :initial="{ opacity: 0, y: 16 }" :enter="{ opacity: 1, y: 0 }" :transition="{ type: \'spring\', stiffness: 240, damping: 20, delay: 0 }">' +
-        '      <span class="vp-metric-label">完成率</span><span class="vp-metric-value">{{ rate }}%</span>' +
+        '      <span class="vp-metric-label">散步进度</span><span class="vp-metric-value">{{ rate }}%</span>' +
         '    </div>' +
         '    <div class="vp-metric" v-motion :initial="{ opacity: 0, y: 16 }" :enter="{ opacity: 1, y: 0 }" :transition="{ type: \'spring\', stiffness: 240, damping: 20, delay: 80 }">' +
-        '      <span class="vp-metric-label">本周到期</span><span class="vp-metric-value">12</span>' +
+        '      <span class="vp-metric-label">这周喝了几杯水</span><span class="vp-metric-value">12</span>' +
         '    </div>' +
         '    <div class="vp-metric" v-motion :initial="{ opacity: 0, y: 16 }" :enter="{ opacity: 1, y: 0 }" :transition="{ type: \'spring\', stiffness: 240, damping: 20, delay: 160 }">' +
-        '      <span class="vp-metric-label">逾期未完成</span><span class="vp-metric-value">3</span>' +
+        '      <span class="vp-metric-label">还没洗的碗</span><span class="vp-metric-value">3</span>' +
         '    </div>' +
         '  </div>' +
         '  <div class="vp-caption">@vueuse/motion · enter spring</div>' +
@@ -129,7 +129,7 @@
     return { destroy: function () { app.unmount(); } };
   }
 
-  /* ---------- @formkit/auto-animate：任务列表增删重排 ---------- */
+  /* ---------- @formkit/auto-animate：日常小事列表增删重排 ---------- */
   async function createAutoAnimate(container, report, reduced) {
     var vue = await vueModule();
     var mod = await load("autoAnimate", URLS.autoAnimate);
@@ -142,9 +142,9 @@
     var app = createApp({
       setup: function () {
         var tasks = ref([
-          { id: 1, name: "年度计划编制与发布", owner: "责任人 A" },
-          { id: 2, name: "数据标准贯标检查", owner: "责任人 B" },
-          { id: 3, name: "系统建设立项材料", owner: "责任人 C" },
+          { id: 1, name: "今天中午吃牛肉面", owner: "自己" },
+          { id: 2, name: "下午去取快递", owner: "室友" },
+          { id: 3, name: "晚上给绿萝浇水", owner: "朋友" },
         ]);
         var listEl = ref(null);
         var timer = 0;
@@ -157,7 +157,7 @@
           var mode = step % 3;
           if (mode === 1) {
             seq += 1;
-            tasks.value.unshift({ id: seq, name: "新增任务 " + seq, owner: "责任人 D" });
+            tasks.value.unshift({ id: seq, name: "晚上散步 " + seq, owner: "家人" });
             if (tasks.value.length > 3) tasks.value.pop();
           } else if (mode === 2) {
             if (tasks.value.length > 2) tasks.value.splice(1, 1);
@@ -184,7 +184,7 @@
       template:
         '<div class="vp-wrap vp-autoanimate">' +
         '  <div class="vp-panel">' +
-        '    <div class="vp-panel-title">任务清单</div>' +
+        '    <div class="vp-panel-title">这周的小事</div>' +
         '    <div class="vp-list" ref="listEl">' +
         '      <div class="vp-row" v-for="t in tasks" :key="t.id">' +
         '        <span class="vp-row-main">{{ t.name }}</span>' +
@@ -199,7 +199,7 @@
     return { destroy: function () { app.unmount(); } };
   }
 
-  /* ---------- animejs：柱状图 stagger + 完成率数字滚动 ---------- */
+  /* ---------- animejs：柱状图 stagger + 百分比数字滚动 ---------- */
   async function createAnime(container, report, reduced) {
     var vue = await vueModule();
     var anime = await load("anime", URLS.anime);
@@ -270,7 +270,7 @@
       },
       template:
         '<div class="vp-wrap vp-anime">' +
-        '  <div class="vp-anime-top"><span class="vp-panel-title">计划构成</span><span class="vp-anime-rate">{{ rate }}%</span></div>' +
+        '  <div class="vp-anime-top"><span class="vp-panel-title">这周的日常</span><span class="vp-anime-rate">{{ rate }}%</span></div>' +
         '  <div class="vp-bars" ref="barEl">' +
         '    <div class="vp-bar" v-for="(h, i) in bars" :key="i" :style="{ height: h + \'%\' }"></div>' +
         '  </div>' +
@@ -293,9 +293,9 @@
     var app = createApp({
       setup: function () {
         var tasks = [
-          { name: "年度综合计划编制与发布", owner: "责任人 A" },
-          { name: "数据标准贯标检查", owner: "责任人 B" },
-          { name: "系统建设立项材料", owner: "责任人 C" },
+          { name: "今天中午吃牛肉面", owner: "自己" },
+          { name: "下午去取快递", owner: "室友" },
+          { name: "晚上给绿萝浇水", owner: "朋友" },
         ];
         var timer = 0;
         var cursor = 0;

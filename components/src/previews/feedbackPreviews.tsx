@@ -31,8 +31,8 @@ export function ToastPreview({ id }: { id: string }) {
 
   useEffect(() => {
     if (reduced) {
-      const toastId = notify.success("保存成功", {
-        description: "草稿已同步到云端",
+      const toastId = notify.success("已记下", {
+        description: "下午去取快递",
         duration: 999999,
       });
       report("toast:success-static");
@@ -42,20 +42,20 @@ export function ToastPreview({ id }: { id: string }) {
     }
     const kind = step % TOAST_STEPS;
     if (kind === 0) {
-      notify.success("保存成功", { description: "草稿已同步到云端", duration: 1900 });
+      notify.success("已记下", { description: "下午去取快递", duration: 1900 });
       report("toast:success");
     } else if (kind === 1) {
-      notify.error("提交失败", { description: "网络中断，请稍后重试", duration: 1900 });
+      notify.error("没记上", { description: "等会儿再试一次吧", duration: 1900 });
       report("toast:error");
     } else if (kind === 2) {
       report("toast:loading");
       notify.promise(
         new Promise<void>((resolve) => window.setTimeout(resolve, 1050)),
-        { loading: "正在发布更新…", success: "发布完成", error: "发布失败" },
+        { loading: "正在整理书架…", success: "书架整理好了", error: "没整理完，等会儿再试" },
       );
     } else {
-      notify.message("新版本可用", {
-        description: "刷新页面即可加载最新内容",
+      notify.message("记得带伞", {
+        description: "下午可能会下雨",
         duration: 1900,
       });
       report("toast:message");
@@ -76,10 +76,10 @@ export function ToastPreview({ id }: { id: string }) {
 /* ---------- 02 搜索面板 ---------- */
 
 const COMMAND_ITEMS: { id: string; label: string; group: string; hint?: string; icon: "plus" | "search" | "settings" | "book" | "keyboard"; keywords?: string[] }[] = [
-  { id: "new-project", label: "新建项目", group: "操作", hint: "N", icon: "plus", keywords: ["create", "新增"] },
-  { id: "search-all", label: "全局搜索", group: "操作", hint: "/", icon: "search", keywords: ["find", "查找"] },
+  { id: "new-project", label: "买点水果", group: "操作", hint: "N", icon: "plus", keywords: ["create", "水果"] },
+  { id: "search-all", label: "翻翻相册", group: "操作", hint: "/", icon: "search", keywords: ["find", "相册"] },
   { id: "open-settings", label: "打开设置", group: "操作", icon: "settings", keywords: ["preferences", "配置"] },
-  { id: "docs", label: "组件文档", group: "跳转", icon: "book", keywords: ["docs", "文档"] },
+  { id: "docs", label: "看一集纪录片", group: "跳转", icon: "book", keywords: ["docs", "纪录"] },
   { id: "shortcuts", label: "键盘快捷键", group: "跳转", icon: "keyboard", keywords: ["shortcut", "热键"] },
 ];
 
@@ -142,7 +142,7 @@ export function CommandPreview({ id }: { id: string }) {
           await wait(250);
           continue;
         }
-        const query = ["设置", "文档", "新建"][round % 3];
+        const query = ["设置", "纪录", "水果"][round % 3];
         for (let index = 1; index <= query.length; index += 1) {
           if (cancelled) return;
           setNativeInputValue(input, query.slice(0, index));
@@ -182,8 +182,8 @@ export function CommandPreview({ id }: { id: string }) {
         open={open}
         onOpenChange={setOpen}
         items={items}
-        placeholder="搜索命令或页面…"
-        emptyText="没有找到匹配的命令"
+        placeholder="搜索今天要做的小事…"
+        emptyText="没有找到匹配的小事"
         shortcut="Esc"
       />
     </div>
@@ -248,7 +248,7 @@ export function FloatingPreview({ id }: { id: string }) {
 
   return (
     <div className="pv-wrap pv-floating" ref={rootRef}>
-      <Tooltip placement="top" content="这是一条补充说明，不会打断当前操作。">
+      <Tooltip placement="top" content="下午记得去取快递。">
         <span className="pv-trigger-chip">悬停查看提示</span>
       </Tooltip>
       <Popover
@@ -264,8 +264,8 @@ export function FloatingPreview({ id }: { id: string }) {
       >
         {() => (
           <div className="pv-popover-body">
-            <strong>快速筛选</strong>
-            <span>浮层会自动翻转方向，并贴着边缘避免溢出。</span>
+            <strong>今天的小事</strong>
+            <span>晚上给绿萝浇水，周末整理书架。</span>
           </div>
         )}
       </Popover>
@@ -309,20 +309,20 @@ export function AnimateControlsPreview({ id }: { id: string }) {
     <div className="pv-wrap pv-animate" ref={rootRef}>
       <div className="pv-animate-card">
         <BounceSwitch
-          label="桌面通知"
+          label="晚上散步半小时"
           checked={notifyOn}
           onCheckedChange={setNotifyOn}
         />
-        <BounceSwitch label="自动保存" checked={autoSave} onCheckedChange={setAutoSave} />
+        <BounceSwitch label="出门记得带伞" checked={autoSave} onCheckedChange={setAutoSave} />
       </div>
       <div className="pv-animate-actions">
         <AsyncButton
           className="at-btn--primary pv-async-btn"
-          pendingText="正在发布…"
-          doneText="发布完成"
+          pendingText="正在整理书架…"
+          doneText="书架整理好了"
           onAction={handlePublish}
         >
-          发布更新
+          整理书架
         </AsyncButton>
       </div>
     </div>

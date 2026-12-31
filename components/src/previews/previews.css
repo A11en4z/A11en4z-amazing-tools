@@ -152,7 +152,7 @@ body {
   pointer-events: none;
 }
 
-/* ---------- 03 验证码 ---------- */
+/* ---------- 03 数字输入 ---------- */
 .pv-otp {
   display: flex;
   flex-direction: column;

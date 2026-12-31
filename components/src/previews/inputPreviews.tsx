@@ -12,7 +12,7 @@ import {
 } from "../components";
 import { useLoop, useReducedMotion, useReporter, wait } from "./shared";
 
-/* ---------- 03 验证码 ---------- */
+/* ---------- 03 数字输入 ---------- */
 
 type OtpStatus = "idle" | "checking" | "verified";
 
@@ -69,14 +69,14 @@ export function OtpPreview({ id }: { id: string }) {
         value={code}
         onChange={(value) => setCode(value)}
         disabled={status !== "idle"}
-        ariaLabel="验证码"
+        ariaLabel="输入六位数字"
       />
       <div className={`pv-otp-status pv-otp-status--${status}`} role="status" aria-live="polite">
         {status === "idle" ? (code.length > 0 ? "正在输入…" : "等待输入…") : null}
-        {status === "checking" ? "正在校验…" : null}
+        {status === "checking" ? "正在核对…" : null}
         {status === "verified" ? (
           <>
-            <CircleCheck size={13} aria-hidden="true" /> 验证通过
+            <CircleCheck size={13} aria-hidden="true" /> 核对完成
           </>
         ) : null}
       </div>
@@ -120,7 +120,7 @@ const DROP_ACCEPT: Accept = {
 const SAMPLE_CONTENT = "Amazing Tools sample file. ".repeat(180);
 
 function sampleFile(round: number) {
-  const name = round % 2 === 0 ? "品牌视觉规范.pdf" : `组件截图-${round}.png`;
+  const name = round % 2 === 0 ? "买菜清单.pdf" : `阳台照片-${round}.png`;
   const type = round % 2 === 0 ? "application/pdf" : "image/png";
   return new File([SAMPLE_CONTENT], name, { type });
 }

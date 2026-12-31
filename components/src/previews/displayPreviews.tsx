@@ -31,7 +31,7 @@ export function NumberPreview({ id }: { id: string }) {
   return (
     <div className="pv-wrap pv-number">
       <div className="pv-number-main">
-        <span className="pv-number-label">本月访问</span>
+        <span className="pv-number-label">今日步数</span>
         <NumberTicker value={value} format={{ maximumFractionDigits: 0 }} />
       </div>
       <div className="pv-number-sub">
@@ -49,10 +49,10 @@ export function NumberPreview({ id }: { id: string }) {
 /* ---------- 05 轮播图 ---------- */
 
 const CAROUSEL_SLIDES = [
-  { kicker: "01 / 发现", title: "先把问题看全", text: "从真实入口出发，记录每一步任务。", tone: "a" },
-  { kicker: "02 / 结构", title: "让秩序自己说话", text: "层级、间距和对比度决定可读性。", tone: "b" },
-  { kicker: "03 / 反馈", title: "每个动作都有回应", text: "加载、空数据与成功状态都值得设计。", tone: "c" },
-  { kicker: "04 / 可达", title: "键盘也能走得通", text: "焦点可见，动效可以随时停下来。", tone: "d" },
+  { kicker: "01 / 早晨", title: "今天中午吃牛肉面", text: "出门前记得把垃圾带下去。", tone: "a" },
+  { kicker: "02 / 午后", title: "下午去取快递", text: "回来的路上顺手买点水果。", tone: "b" },
+  { kicker: "03 / 傍晚", title: "晚上给绿萝浇水", text: "然后再下楼散步半小时。", tone: "c" },
+  { kicker: "04 / 周末", title: "周末整理书架", text: "把衬衫也送去干洗店。", tone: "d" },
 ];
 
 export function CarouselPreview({ id }: { id: string }) {
@@ -78,7 +78,7 @@ export function CarouselPreview({ id }: { id: string }) {
   return (
     <div className="pv-wrap pv-carousel" ref={rootRef}>
       <Carousel
-        label="设计流程"
+        label="周末日常"
         slides={CAROUSEL_SLIDES.map((slide) => (
           <article key={slide.kicker} className={`pv-slide pv-slide--${slide.tone}`}>
             <span className="pv-slide-kicker">{slide.kicker}</span>
@@ -94,10 +94,10 @@ export function CarouselPreview({ id }: { id: string }) {
 /* ---------- 06 拖拽排序 ---------- */
 
 const SORTABLE_BASE: SortableItem[] = [
-  { id: "discover", label: "梳理用户任务", meta: "调研" },
-  { id: "flow", label: "画出关键路径", meta: "设计" },
-  { id: "build", label: "搭建可运行版本", meta: "开发" },
-  { id: "check", label: "真实设备走查", meta: "验证" },
+  { id: "discover", label: "早上煮个鸡蛋", meta: "自己" },
+  { id: "flow", label: "下午取快递", meta: "室友" },
+  { id: "build", label: "晚上浇绿萝", meta: "家人" },
+  { id: "check", label: "周末整理书架", meta: "朋友" },
 ];
 
 export function SortablePreview({ id }: { id: string }) {
@@ -122,7 +122,7 @@ export function SortablePreview({ id }: { id: string }) {
 
   return (
     <div className="pv-wrap pv-sortable">
-      <SortableList items={items} onChange={setItems} ariaLabel="任务步骤" />
+      <SortableList items={items} onChange={setItems} ariaLabel="日常小事" />
     </div>
   );
 }
@@ -133,27 +133,27 @@ interface TableRow {
   id: string;
   customer: string;
   amount: number;
-  status: "已付款" | "待处理" | "已发货";
+  status: "已完成" | "进行中" | "还没做";
 }
 
 const TABLE_ROWS: TableRow[] = [
-  { id: "AT-2401", customer: "林间书店", amount: 12800, status: "已付款" },
-  { id: "AT-2402", customer: "山岚咖啡", amount: 4260, status: "已发货" },
-  { id: "AT-2403", customer: "青禾设计", amount: 23800, status: "待处理" },
-  { id: "AT-2404", customer: "北岸设计", amount: 6800, status: "已付款" },
-  { id: "AT-2405", customer: "云杉教育", amount: 15900, status: "已发货" },
+  { id: "AT-2401", customer: "超市", amount: 20, status: "已完成" },
+  { id: "AT-2402", customer: "菜市场", amount: 15, status: "进行中" },
+  { id: "AT-2403", customer: "快递点", amount: 40, status: "还没做" },
+  { id: "AT-2404", customer: "花店", amount: 25, status: "已完成" },
+  { id: "AT-2405", customer: "水果摊", amount: 30, status: "进行中" },
 ];
 
 const TABLE_COLUMNS: ColumnDef<TableRow, unknown>[] = [
   {
     accessorKey: "id",
-    header: "订单",
+    header: "编号",
     cell: ({ getValue }) => <span className="pv-mono">{getValue<string>()}</span>,
   },
-  { accessorKey: "customer", header: "客户" },
+  { accessorKey: "customer", header: "地点" },
   {
     accessorKey: "amount",
-    header: "金额",
+    header: "用时（分钟）",
     cell: ({ getValue }) => <span className="pv-mono">{getValue<number>().toLocaleString("zh-CN")}</span>,
   },
   {
@@ -195,7 +195,7 @@ export function TablePreview({ id }: { id: string }) {
         columns={TABLE_COLUMNS}
         pageSize={3}
         initialSorting={[{ id: "amount", desc: true }]}
-        ariaLabel="示例订单表格"
+        ariaLabel="日常小事表格"
       />
     </div>
   );
@@ -279,9 +279,9 @@ export function LiquidGlassPreview({ id }: { id: string }) {
 /* ---------- 12 弹簧布局 ---------- */
 
 const SPRING_BASE: SpringLayoutItem[] = [
-  { id: "s1", title: "视觉规范", meta: "UI", content: "展开或收起时内容高度沿弹簧过渡。" },
-  { id: "s2", title: "布局过渡", meta: "LAYOUT", content: "卡片位置变化由 layout 动画补间。" },
-  { id: "s3", title: "出入场动画", meta: "SPRING", content: "移除条目时由弹簧处理透明度与高度。" },
+  { id: "s1", title: "晚上给绿萝浇水", meta: "今晚", content: "晚饭后下楼散步半小时。" },
+  { id: "s2", title: "把衬衫送去干洗", meta: "明天", content: "回来的路上买点水果。" },
+  { id: "s3", title: "给妈妈回个电话", meta: "周末", content: "记得提醒自己带伞。" },
 ];
 
 export function SpringLayoutPreview({ id }: { id: string }) {
@@ -314,7 +314,7 @@ export function SpringLayoutPreview({ id }: { id: string }) {
 
   return (
     <div className="pv-wrap pv-spring" ref={rootRef}>
-      <SpringLayout items={items} defaultOpenIds={["s1"]} ariaLabel="弹簧布局示例" />
+      <SpringLayout items={items} defaultOpenIds={["s1"]} ariaLabel="日常安排示例" />
     </div>
   );
 }
