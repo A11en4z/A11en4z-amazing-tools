@@ -26,6 +26,7 @@
       container.dataset.previewState = text;
       container.dataset.previewTick = String((Number(container.dataset.previewTick) || 0) + 1);
       container.dataset.previewReady = "1";
+      container.dataset.previewStatus = "mounted";
     };
   }
 
