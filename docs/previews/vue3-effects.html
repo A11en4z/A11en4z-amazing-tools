@@ -1,24 +1,34 @@
 <style>
-  .vx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .vx-card { background: var(--card, #ffffff); border: 0.5px solid var(--border, #d3d1c7); border-radius: calc(var(--radius, 8px) * 1.5); padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 12px; }
-  .vx-label { font-size: 12px; color: var(--muted-foreground, #5f5e5a); }
-  .vx-stage { background: var(--muted, #f1efe8); border-radius: var(--radius, 8px); min-height: 128px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; overflow: hidden; }
-  .vx-box { width: 56px; height: 56px; border-radius: var(--radius, 8px); background: var(--primary, #534AB7); }
-  .vx-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .vx-list { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-  .vx-chip { background: var(--card, #ffffff); border: 0.5px solid var(--border, #d3d1c7); border-radius: var(--radius, 8px); padding: 6px 10px; font-size: 13px; }
-  .vx-bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; }
-  .vx-bar { width: 18px; height: 100%; background: var(--primary, #534AB7); border-radius: 2px; transform-origin: bottom; }
-  .vx-status { font-size: 12px; color: var(--muted-foreground, #5f5e5a); margin-top: 12px; }
+  .pd-wrap { display: flex; flex-direction: column; gap: 16px; }
+  .pd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pd-title { font-size: 14px; font-weight: 500; color: var(--foreground, #2c2c2a); }
+  .pd-sub { font-size: 12px; color: var(--muted-foreground, #5f5e5a); }
+  .pd-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .pd-metric { background: var(--muted, #f1efe8); border-radius: var(--radius, 8px); padding: 1rem; display: flex; flex-direction: column; gap: 4px; }
+  .pd-metric-label { font-size: 13px; color: var(--muted-foreground, #5f5e5a); }
+  .pd-metric-value { font-size: 24px; font-weight: 500; color: var(--foreground, #2c2c2a); }
+  .pd-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .pd-panel { background: var(--card, #ffffff); border: 0.5px solid var(--border, #d3d1c7); border-radius: calc(var(--radius, 8px) * 1.5); padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 12px; }
+  .pd-panel-title { font-size: 13px; font-weight: 500; color: var(--foreground, #2c2c2a); }
+  .pd-list { display: flex; flex-direction: column; gap: 6px; }
+  .pd-row { display: flex; align-items: center; gap: 8px; background: var(--muted, #f1efe8); border-radius: var(--radius, 8px); padding: 8px 10px; overflow: hidden; }
+  .pd-row-main { flex: 1; min-width: 0; font-size: 13px; color: var(--foreground, #2c2c2a); }
+  .pd-chip { font-size: 12px; color: var(--muted-foreground, #5f5e5a); border: 0.5px solid var(--border, #d3d1c7); border-radius: var(--radius, 8px); padding: 2px 8px; background: var(--card, #ffffff); }
+  .pd-bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; }
+  .pd-bar { flex: 1; background: var(--primary, #534AB7); border-radius: 2px; transform-origin: bottom; }
+  .pd-risk { display: flex; align-items: center; gap: 8px; background: var(--muted, #f1efe8); border-radius: var(--radius, 8px); padding: 10px 12px; }
+  .pd-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary, #534AB7); }
+  .pd-risk-text { font-size: 13px; color: var(--foreground, #2c2c2a); }
+  .pd-status { font-size: 12px; color: var(--muted-foreground, #5f5e5a); }
 </style>
-<div id="vx-root"></div>
+<div id="pd-root"></div>
 <script type="importmap">{"imports":{"vue":"https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.esm-browser.prod.js"}}</script>
 <script type="module">
 const libs = {};
 async function load(key, url) {
   try { libs[key] = await import(url); return true; } catch (e) { libs[key] = null; return false; }
 }
-const results = await Promise.all([
+await Promise.all([
   load('vue', 'vue'),
   load('motionV', 'https://esm.sh/motion-v@2.15.0?external=vue'),
   load('vueuseMotion', 'https://esm.sh/@vueuse/motion@3.0.3?external=vue'),
@@ -27,106 +37,140 @@ const results = await Promise.all([
   load('wave', 'https://esm.sh/v-wave@3.1.1?external=vue'),
 ]);
 if (!libs.vue) {
-  document.getElementById('vx-root').textContent = 'Vue 运行时加载失败，CDN 不可达，无法预览。';
+  document.getElementById('pd-root').textContent = 'Vue 运行时加载失败，CDN 不可达，无法预览。';
 } else {
   const { createApp, ref, onMounted, onErrorCaptured, defineComponent, h } = libs.vue;
   const ok = { motionV: !!libs.motionV, vueuseMotion: !!libs.vueuseMotion, autoAnimate: !!libs.autoAnimate, anime: !!libs.anime, wave: !!libs.wave };
+  const animate = ok.anime ? libs.anime.animate : null;
+  const stagger = ok.anime ? libs.anime.stagger : null;
+  const autoAnimate = ok.autoAnimate ? (libs.autoAnimate.autoAnimate || libs.autoAnimate.default) : null;
 
-  const Safe = defineComponent({
-    props: { name: String, ready: Boolean },
-    setup(props, { slots }) {
-      const failed = ref(false);
-      onErrorCaptured(() => { failed.value = true; return false; });
-      return () => (props.ready && !failed.value)
-        ? slots.default()
-        : h('div', { class: 'vx-card' }, [h('div', { class: 'vx-label' }, props.name + (props.ready ? ' 渲染失败' : ' 未加载（CDN 不可达）'))]);
+  const RiskCard = defineComponent({
+    props: { on: Boolean },
+    setup(props) {
+      const motionDiv = ok.motionV && libs.motionV.motion ? libs.motionV.motion.div : 'div';
+      return () => h(motionDiv, {
+        class: 'pd-risk',
+        animate: { scale: props.on ? 1.04 : 1, x: props.on ? 6 : 0 },
+        transition: { type: 'spring', stiffness: 300, damping: 14 },
+      }, [
+        h('div', { class: 'pd-dot' }),
+        h('div', { class: 'pd-risk-text' }, props.on ? '风险项 · 已置顶，跟踪中' : '风险项 · 待确认'),
+      ]);
     },
   });
 
-  const cards = {};
-  if (ok.motionV) {
-    const motionDiv = libs.motionV.motion && libs.motionV.motion.div;
-    cards.MotionCard = defineComponent({
-      setup() {
-        const big = ref(false);
-        return () => h('div', { class: 'vx-card' }, [
-          h('div', { class: 'vx-label' }, 'motion-v 2.15.0 · 弹簧缩放与旋转'),
-          h('div', { class: 'vx-stage' }, [h(motionDiv, {
-            class: 'vx-box',
-            animate: { scale: big.value ? 1.35 : 1, rotate: big.value ? 45 : 0 },
-            transition: { type: 'spring', stiffness: 320, damping: 12 },
-          })]),
-          h('div', { class: 'vx-row' }, [h('button', { onClick: () => { big.value = !big.value; } }, '弹一下')]),
-        ]);
-      },
-    });
-  }
-  if (ok.vueuseMotion) {
-    cards.VueuseCard = defineComponent({
-      setup() { const n = ref(0); return { n }; },
-      template: '<div class="vx-card"><div class="vx-label">@vueuse/motion 3.0.3 · 声明式入场</div><div class="vx-stage"><div class="vx-box" :key="n" v-motion :initial="{ opacity: 0, y: 36, scale: 0.8 }" :enter="{ opacity: 1, y: 0, scale: 1 }" :transition="{ type: \'spring\', stiffness: 260, damping: 20 }"></div></div><div class="vx-row"><button @click="n++">重播入场</button></div></div>',
-    });
-  }
-  if (ok.autoAnimate) {
-    const autoAnimate = libs.autoAnimate.autoAnimate || libs.autoAnimate.default;
-    cards.AnimateListCard = defineComponent({
-      setup() {
-        const items = ref(['任务 A', '任务 B', '任务 C']);
-        const listEl = ref(null);
-        let seq = 3;
-        onMounted(() => { if (listEl.value && autoAnimate) autoAnimate(listEl.value); });
-        const add = () => { seq += 1; items.value.push('任务 ' + String.fromCharCode(64 + seq)); };
-        const remove = () => { if (items.value.length > 1) items.value.splice(Math.floor(Math.random() * items.value.length), 1); };
-        const shuffle = () => { items.value.sort(() => Math.random() - 0.5); };
-        return { items, listEl, add, remove, shuffle };
-      },
-      template: '<div class="vx-card"><div class="vx-label">@formkit/auto-animate 0.11.0 · 列表增删重排</div><div class="vx-stage"><div class="vx-list" ref="listEl"><div class="vx-chip" v-for="it in items" :key="it">{{ it }}</div></div></div><div class="vx-row"><button @click="add">添加</button><button @click="remove">删除</button><button @click="shuffle">打乱</button></div></div>',
-    });
-  }
-  if (ok.anime) {
-    const animate = libs.anime.animate;
-    const stagger = libs.anime.stagger;
-    cards.AnimeCard = defineComponent({
-      setup() {
-        const stage = ref(null);
-        const play = () => {
-          if (!stage.value || !animate) return;
-          const bars = stage.value.querySelectorAll('.vx-bar');
-          animate(Array.from(bars), { scaleY: [0.15, 1], delay: stagger ? stagger(70) : 0, duration: 620, ease: 'outBack' });
-        };
-        onMounted(play);
-        return { stage, play };
-      },
-      template: '<div class="vx-card"><div class="vx-label">animejs 5.1.0 · 交错柱状</div><div class="vx-stage"><div class="vx-bars" ref="stage"><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div></div></div><div class="vx-row"><button @click="play">重播</button></div></div>',
-    });
-  }
-  if (ok.wave) {
-    cards.WaveCard = defineComponent({
-      template: '<div class="vx-card"><div class="vx-label">v-wave 3.1.1 · 点击水波纹</div><div class="vx-stage"><button v-wave>点我</button><button v-wave="{ duration: 0.8 }">慢速波纹</button></div><div class="vx-row"><span class="vx-label">在按钮上点击看波纹</span></div></div>',
-    });
-  }
-
   const app = createApp({
-    components: Object.assign({ Safe }, cards),
+    components: { RiskCard },
     setup() {
+      const metricKey = ref(0);
+      const riskOn = ref(false);
+      const rate = ref(0);
+      const tasks = ref([
+        { id: 1, name: '年度综合计划编制与发布', owner: '责任人 A', due: '01-08' },
+        { id: 2, name: '数据标准贯标检查', owner: '责任人 B', due: '01-09' },
+        { id: 3, name: '系统建设立项材料', owner: '责任人 C', due: '01-12' },
+        { id: 4, name: '月度统计口径核对', owner: '责任人 A', due: '01-15' },
+      ]);
+      const bars = [42, 68, 55, 80, 36, 72, 58];
+      const listEl = ref(null);
+      const barEl = ref(null);
+      let seq = 4;
+      let step = 0;
+
+      const playBars = () => {
+        if (!barEl.value || !animate) return;
+        const nodes = Array.from(barEl.value.querySelectorAll('.pd-bar'));
+        animate(nodes, { scaleY: [0.15, 1], delay: stagger ? stagger(70) : 0, duration: 620, ease: 'outBack' });
+      };
+      const countRate = () => {
+        if (!animate) { rate.value = 86; return; }
+        const box = { v: 0 };
+        animate(box, { v: 86, duration: 900, ease: 'outCubic', onUpdate: () => { rate.value = Math.round(box.v); } });
+      };
+      const mutate = () => {
+        step += 1;
+        const mode = step % 3;
+        if (mode === 1) {
+          seq += 1;
+          tasks.value.unshift({ id: seq, name: '新增任务 ' + seq, owner: '责任人 D', due: '01-18' });
+          if (tasks.value.length > 4) tasks.value.pop();
+        } else if (mode === 2) {
+          if (tasks.value.length > 2) tasks.value.splice(1, 1);
+        } else {
+          tasks.value = tasks.value.slice().reverse();
+        }
+      };
+      const ripple = () => {
+        const rows = Array.from(document.querySelectorAll('.pd-row'));
+        if (!rows.length) return;
+        const row = rows[Math.floor(Math.random() * rows.length)];
+        row.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        row.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      };
+
+      onMounted(() => {
+        if (listEl.value && autoAnimate) autoAnimate(listEl.value);
+        playBars();
+        countRate();
+        setInterval(() => { metricKey.value += 1; riskOn.value = !riskOn.value; countRate(); }, 5000);
+        setInterval(playBars, 3400);
+        setInterval(mutate, 2600);
+        setInterval(ripple, 1700);
+      });
+
       const loaded = ['vue'];
       if (ok.motionV) loaded.push('motion-v');
       if (ok.vueuseMotion) loaded.push('@vueuse/motion');
       if (ok.autoAnimate) loaded.push('auto-animate');
       if (ok.anime) loaded.push('animejs');
       if (ok.wave) loaded.push('v-wave');
-      const missing = [];
-      if (!ok.motionV) missing.push('motion-v');
-      if (!ok.vueuseMotion) missing.push('@vueuse/motion');
-      if (!ok.autoAnimate) missing.push('auto-animate');
-      if (!ok.anime) missing.push('animejs');
-      if (!ok.wave) missing.push('v-wave');
-      return { ok, loaded: loaded.join('、'), missing: missing.join('、') };
+      return { metricKey, riskOn, rate, tasks, bars, listEl, barEl, loaded: loaded.join('、') };
     },
-    template: '<div><div class="vx-grid"><safe name="motion-v" :ready="ok.motionV"><motion-card /></safe><safe name="@vueuse/motion" :ready="ok.vueuseMotion"><vueuse-card /></safe><safe name="auto-animate" :ready="ok.autoAnimate"><animate-list-card /></safe><safe name="animejs" :ready="ok.anime"><anime-card /></safe><safe name="v-wave" :ready="ok.wave"><wave-card /></safe></div><div class="vx-status">已加载：{{ loaded }}<span v-if="missing">；未加载：{{ missing }}</span></div></div>',
+    template: `<div class="pd-wrap">
+      <div class="pd-head">
+        <div class="pd-title">早会看板 · 本周</div>
+        <div class="pd-sub">动效自动循环</div>
+      </div>
+      <div class="pd-metrics" :key="metricKey">
+        <div class="pd-metric" v-motion :initial="{ opacity: 0, y: 18 }" :enter="{ opacity: 1, y: 0 }" :transition="{ type: 'spring', stiffness: 240, damping: 20, delay: 0 }">
+          <div class="pd-metric-label">完成率</div>
+          <div class="pd-metric-value">{{ rate }}%</div>
+        </div>
+        <div class="pd-metric" v-motion :initial="{ opacity: 0, y: 18 }" :enter="{ opacity: 1, y: 0 }" :transition="{ type: 'spring', stiffness: 240, damping: 20, delay: 90 }">
+          <div class="pd-metric-label">本周到期</div>
+          <div class="pd-metric-value">12</div>
+        </div>
+        <div class="pd-metric" v-motion :initial="{ opacity: 0, y: 18 }" :enter="{ opacity: 1, y: 0 }" :transition="{ type: 'spring', stiffness: 240, damping: 20, delay: 180 }">
+          <div class="pd-metric-label">逾期未完成</div>
+          <div class="pd-metric-value">3</div>
+        </div>
+      </div>
+      <div class="pd-main">
+        <div class="pd-panel">
+          <div class="pd-panel-title">任务清单</div>
+          <div class="pd-list" ref="listEl">
+            <div class="pd-row" v-for="t in tasks" :key="t.id" v-wave>
+              <div class="pd-row-main">{{ t.name }}</div>
+              <div class="pd-chip">{{ t.owner }}</div>
+              <div class="pd-chip">{{ t.due }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="pd-panel">
+          <div class="pd-panel-title">计划构成</div>
+          <div class="pd-bars" ref="barEl">
+            <div class="pd-bar" v-for="(h, i) in bars" :key="i" :style="{ height: h + '%' }"></div>
+          </div>
+          <risk-card :on="riskOn" />
+        </div>
+      </div>
+      <div class="pd-status">已加载：{{ loaded }}</div>
+    </div>`,
   });
   if (ok.vueuseMotion && libs.vueuseMotion.MotionPlugin) app.use(libs.vueuseMotion.MotionPlugin);
   if (ok.wave && libs.wave.default) app.use(libs.wave.default);
-  app.mount('#vx-root');
+  app.mount('#pd-root');
 }
 </script>
