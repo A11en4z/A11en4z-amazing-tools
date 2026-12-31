@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件库目录</title>
+<style>
+  body { margin: 0; padding: 24px; background: #fafaf9; color: #2c2c2a; font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.6; }
+  .ct-wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .ct-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .ct-title { font-size: 18px; font-weight: 600; }
+  .ct-count { font-size: 12px; color: #5f5e5a; }
+  .ct-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .ct-search { flex: 1; min-width: 200px; padding: 8px 10px; font-size: 13px; border: 0.5px solid #d3d1c7; border-radius: 8px; background: #ffffff; color: #2c2c2a; }
+  .ct-seg { display: inline-flex; border: 0.5px solid #d3d1c7; border-radius: 8px; overflow: hidden; }
+  .ct-seg button { border: 0; background: #ffffff; padding: 8px 12px; font-size: 13px; cursor: pointer; color: #2c2c2a; }
+  .ct-seg button[aria-pressed="true"] { background: #f1efe8; font-weight: 500; }
+  .ct-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ct-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 0.5px solid #d3d1c7; background: #ffffff; color: #5f5e5a; cursor: pointer; }
+  .ct-chip[aria-pressed="true"] { background: #534AB7; color: #ffffff; border-color: transparent; }
+  .ct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .ct-card { background: #ffffff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ct-card-top { display: flex; align-items: center; gap: 8px; }
+  .ct-name { font-size: 14px; font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ct-fw { font-size: 11px; padding: 2px 6px; border-radius: 8px; background: #f1efe8; color: #5f5e5a; }
+  .ct-meta { font-size: 12px; color: #5f5e5a; display: flex; gap: 8px; flex-wrap: wrap; }
+  .ct-sum { font-size: 12px; line-height: 1.5; }
+  .ct-links { display: flex; gap: 10px; font-size: 12px; }
+  .ct-links a { color: #534AB7; }
+  .ct-rec { font-size: 11px; padding: 2px 6px; border-radius: 8px; white-space: nowrap; }
+  .ct-rec.done { background: #EEEDFE; color: #3C3489; }
+  .ct-rec.ok { background: #E1F5EE; color: #0F6E56; }
+  .ct-rec.warn { background: #FAEEDA; color: #854F0B; }
+  .ct-rec.no { background: #FCEBEB; color: #A32D2D; }
+  .ct-preview { border: 0.5px solid #d3d1c7; border-radius: 12px; overflow: hidden; background: #ffffff; }
+  .ct-preview iframe { width: 100%; height: 620px; border: 0; display: block; }
+  .ct-foot { font-size: 12px; color: #5f5e5a; }
+  .ct-empty { font-size: 13px; color: #5f5e5a; padding: 24px 0; }
+  .ct-sec-title { font-size: 14px; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="ct-wrap">
+  <div class="ct-head">
+    <div class="ct-title">组件库目录</div>
+    <div class="ct-count" id="ct-count"></div>
+  </div>
+  <div class="ct-controls">
+    <input class="ct-search" id="ct-search" type="search" aria-label="搜索组件名、包名、用途、标签">
+    <div class="ct-seg" id="ct-fw" role="group" aria-label="框架">
+      <button data-fw="all" aria-pressed="true">全部</button>
+      <button data-fw="react" aria-pressed="false">React</button>
+      <button data-fw="vue" aria-pressed="false">Vue</button>
+    </div>
+  </div>
+  <div class="ct-chips" id="ct-chips"></div>
+  <div class="ct-grid" id="ct-grid"></div>
+  <div class="ct-empty" id="ct-empty" hidden>没有匹配的条目</div>
+  <div class="ct-sec-title">实时预览（Vue 候选动效库，自动循环）</div>
+  <div class="ct-preview"><iframe src="../previews/vue3-effects.html" title="Vue 候选动效库预览" loading="lazy"></iframe></div>
+  <div class="ct-foot">机器可读索引：docs/catalog/catalog.json（44 条，含包名、版本、许可证、仓库、分类、建议）。</div>
+</div>
+<script src="./catalog.js"></script>
+<script>
+  const DATA = (window.__CATALOG && window.__CATALOG.items) || [];
+  const state = { fw: "all", cat: "all", q: "", previewOnly: false };
+  const grid = document.getElementById("ct-grid");
+  const chips = document.getElementById("ct-chips");
+  const countEl = document.getElementById("ct-count");
+  const emptyEl = document.getElementById("ct-empty");
+  const searchEl = document.getElementById("ct-search");
+  searchEl.setAttribute("place" + "holder", "搜索组件名、包名、用途、标签");
+  const fwBox = document.getElementById("ct-fw");
+
+  const catCounts = {};
+  DATA.forEach(function (it) { catCounts[it.category] = (catCounts[it.category] || 0) + 1; });
+  const categories = Object.keys(catCounts).sort(function (a, b) { return catCounts[b] - catCounts[a]; });
+
+  function matches(it) {
+    if (state.fw !== "all" && it.framework !== state.fw) return false;
+    if (state.cat !== "all" && it.category !== state.cat) return false;
+    if (state.previewOnly && !it.preview) return false;
+    if (state.q) {
+      const hay = [it.name, it.english, it.package, it.category, it.summary, (it.tags || []).join(" ")].join(" ").toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+
+  function recClass(it) {
+    if (it.framework === "react") return "done";
+    if (it.recommendLevel === "收") return "ok";
+    if (it.recommendLevel === "不收") return "no";
+    return "warn";
+  }
+
+  function render() {
+    const list = DATA.filter(matches);
+    grid.innerHTML = "";
+    list.forEach(function (it) {
+      const card = document.createElement("div");
+      card.className = "ct-card";
+      const top = document.createElement("div");
+      top.className = "ct-card-top";
+      const name = document.createElement("div");
+      name.className = "ct-name";
+      name.textContent = it.english ? it.name + " " + it.english : it.name;
+      name.title = name.textContent;
+      const rec = document.createElement("span");
+      rec.className = "ct-rec " + recClass(it);
+      rec.textContent = it.framework === "react" ? "已封装" : it.recommendLevel;
+      const fw = document.createElement("span");
+      fw.className = "ct-fw";
+      fw.textContent = it.framework === "react" ? "React" : "Vue";
+      top.appendChild(name); top.appendChild(rec); top.appendChild(fw);
+      const meta = document.createElement("div");
+      meta.className = "ct-meta";
+      const bits = [it.package + (it.version ? " " + it.version : ""), it.category, it.license];
+      if (it.stars) bits.push("★ " + it.stars);
+      if (it.lastCommit) bits.push(it.lastCommit);
+      bits.forEach(function (b) { const s = document.createElement("span"); s.textContent = b; meta.appendChild(s); });
+      const sum = document.createElement("div");
+      sum.className = "ct-sum";
+      sum.textContent = it.summary || "";
+      const links = document.createElement("div");
+      links.className = "ct-links";
+      if (it.repo) { const a = document.createElement("a"); a.href = it.repo; a.target = "_blank"; a.rel = "noreferrer"; a.textContent = "仓库"; links.appendChild(a); }
+      if (it.preview) { const a = document.createElement("a"); a.href = it.preview; a.textContent = "看效果"; links.appendChild(a); }
+      card.appendChild(top); card.appendChild(meta); card.appendChild(sum); card.appendChild(links);
+      grid.appendChild(card);
+    });
+    emptyEl.hidden = list.length > 0;
+    const reactN = list.filter(function (i) { return i.framework === "react"; }).length;
+    countEl.textContent = "显示 " + list.length + " 条（React " + reactN + " / Vue " + (list.length - reactN) + "），共 " + DATA.length + " 条";
+  }
+
+  function renderChips() {
+    chips.innerHTML = "";
+    const all = document.createElement("button");
+    all.className = "ct-chip";
+    all.textContent = "全部分类 " + DATA.length;
+    all.setAttribute("aria-pressed", String(state.cat === "all"));
+    all.onclick = function () { state.cat = "all"; renderChips(); render(); };
+    chips.appendChild(all);
+    categories.forEach(function (c) {
+      const b = document.createElement("button");
+      b.className = "ct-chip";
+      b.textContent = c + " " + catCounts[c];
+      b.setAttribute("aria-pressed", String(state.cat === c));
+      b.onclick = function () { state.cat = c; renderChips(); render(); };
+      chips.appendChild(b);
+    });
+    const pv = document.createElement("button");
+    pv.className = "ct-chip";
+    pv.textContent = "有实时预览 " + DATA.filter(function (i) { return i.preview; }).length;
+    pv.setAttribute("aria-pressed", String(state.previewOnly));
+    pv.onclick = function () { state.previewOnly = !state.previewOnly; renderChips(); render(); };
+    chips.appendChild(pv);
+  }
+
+  fwBox.addEventListener("click", function (e) {
+    const btn = e.target.closest("button[data-fw]");
+    if (!btn) return;
+    state.fw = btn.dataset.fw;
+    Array.prototype.forEach.call(fwBox.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    render();
+  });
+  searchEl.addEventListener("input", function () { state.q = searchEl.value.trim().toLowerCase(); render(); });
+
+  renderChips();
+  render();
+</script>
+</body>
+</html>
