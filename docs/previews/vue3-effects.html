@@ -1,0 +1,132 @@
+<style>
+  .vx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .vx-card { background: var(--card); border: 0.5px solid var(--border); border-radius: calc(var(--radius) * 1.5); padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 12px; }
+  .vx-label { font-size: 12px; color: var(--muted-foreground); }
+  .vx-stage { background: var(--muted); border-radius: var(--radius); min-height: 128px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; overflow: hidden; }
+  .vx-box { width: 56px; height: 56px; border-radius: var(--radius); background: var(--primary); }
+  .vx-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .vx-list { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .vx-chip { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 6px 10px; font-size: 13px; }
+  .vx-bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; }
+  .vx-bar { width: 18px; height: 100%; background: var(--primary); border-radius: 2px; transform-origin: bottom; }
+  .vx-status { font-size: 12px; color: var(--muted-foreground); margin-top: 12px; }
+</style>
+<div id="vx-root"></div>
+<script type="importmap">{"imports":{"vue":"https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.esm-browser.prod.js"}}</script>
+<script type="module">
+const libs = {};
+async function load(key, url) {
+  try { libs[key] = await import(url); return true; } catch (e) { libs[key] = null; return false; }
+}
+const results = await Promise.all([
+  load('vue', 'vue'),
+  load('motionV', 'https://esm.sh/motion-v@2.15.0?external=vue'),
+  load('vueuseMotion', 'https://esm.sh/@vueuse/motion@3.0.3?external=vue'),
+  load('autoAnimate', 'https://esm.sh/@formkit/auto-animate@0.11.0?external=vue'),
+  load('anime', 'https://esm.sh/animejs@5.1.0'),
+  load('wave', 'https://esm.sh/v-wave@3.1.1?external=vue'),
+]);
+if (!libs.vue) {
+  document.getElementById('vx-root').textContent = 'Vue 运行时加载失败，CDN 不可达，无法预览。';
+} else {
+  const { createApp, ref, onMounted, onErrorCaptured, defineComponent, h } = libs.vue;
+  const ok = { motionV: !!libs.motionV, vueuseMotion: !!libs.vueuseMotion, autoAnimate: !!libs.autoAnimate, anime: !!libs.anime, wave: !!libs.wave };
+
+  const Safe = defineComponent({
+    props: { name: String, ready: Boolean },
+    setup(props, { slots }) {
+      const failed = ref(false);
+      onErrorCaptured(() => { failed.value = true; return false; });
+      return () => (props.ready && !failed.value)
+        ? slots.default()
+        : h('div', { class: 'vx-card' }, [h('div', { class: 'vx-label' }, props.name + (props.ready ? ' 渲染失败' : ' 未加载（CDN 不可达）'))]);
+    },
+  });
+
+  const cards = {};
+  if (ok.motionV) {
+    const motionDiv = libs.motionV.motion && libs.motionV.motion.div;
+    cards.MotionCard = defineComponent({
+      setup() {
+        const big = ref(false);
+        return () => h('div', { class: 'vx-card' }, [
+          h('div', { class: 'vx-label' }, 'motion-v 2.15.0 · 弹簧缩放与旋转'),
+          h('div', { class: 'vx-stage' }, [h(motionDiv, {
+            class: 'vx-box',
+            animate: { scale: big.value ? 1.35 : 1, rotate: big.value ? 45 : 0 },
+            transition: { type: 'spring', stiffness: 320, damping: 12 },
+          })]),
+          h('div', { class: 'vx-row' }, [h('button', { onClick: () => { big.value = !big.value; } }, '弹一下')]),
+        ]);
+      },
+    });
+  }
+  if (ok.vueuseMotion) {
+    cards.VueuseCard = defineComponent({
+      setup() { const n = ref(0); return { n }; },
+      template: '<div class="vx-card"><div class="vx-label">@vueuse/motion 3.0.3 · 声明式入场</div><div class="vx-stage"><div class="vx-box" :key="n" v-motion :initial="{ opacity: 0, y: 36, scale: 0.8 }" :enter="{ opacity: 1, y: 0, scale: 1 }" :transition="{ type: \'spring\', stiffness: 260, damping: 20 }"></div></div><div class="vx-row"><button @click="n++">重播入场</button></div></div>',
+    });
+  }
+  if (ok.autoAnimate) {
+    const autoAnimate = libs.autoAnimate.autoAnimate || libs.autoAnimate.default;
+    cards.AnimateListCard = defineComponent({
+      setup() {
+        const items = ref(['任务 A', '任务 B', '任务 C']);
+        const listEl = ref(null);
+        let seq = 3;
+        onMounted(() => { if (listEl.value && autoAnimate) autoAnimate(listEl.value); });
+        const add = () => { seq += 1; items.value.push('任务 ' + String.fromCharCode(64 + seq)); };
+        const remove = () => { if (items.value.length > 1) items.value.splice(Math.floor(Math.random() * items.value.length), 1); };
+        const shuffle = () => { items.value.sort(() => Math.random() - 0.5); };
+        return { items, listEl, add, remove, shuffle };
+      },
+      template: '<div class="vx-card"><div class="vx-label">@formkit/auto-animate 0.11.0 · 列表增删重排</div><div class="vx-stage"><div class="vx-list" ref="listEl"><div class="vx-chip" v-for="it in items" :key="it">{{ it }}</div></div></div><div class="vx-row"><button @click="add">添加</button><button @click="remove">删除</button><button @click="shuffle">打乱</button></div></div>',
+    });
+  }
+  if (ok.anime) {
+    const animate = libs.anime.animate;
+    const stagger = libs.anime.stagger;
+    cards.AnimeCard = defineComponent({
+      setup() {
+        const stage = ref(null);
+        const play = () => {
+          if (!stage.value || !animate) return;
+          const bars = stage.value.querySelectorAll('.vx-bar');
+          animate(Array.from(bars), { scaleY: [0.15, 1], delay: stagger ? stagger(70) : 0, duration: 620, ease: 'outBack' });
+        };
+        onMounted(play);
+        return { stage, play };
+      },
+      template: '<div class="vx-card"><div class="vx-label">animejs 5.1.0 · 交错柱状</div><div class="vx-stage"><div class="vx-bars" ref="stage"><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div><div class="vx-bar"></div></div></div><div class="vx-row"><button @click="play">重播</button></div></div>',
+    });
+  }
+  if (ok.wave) {
+    cards.WaveCard = defineComponent({
+      template: '<div class="vx-card"><div class="vx-label">v-wave 3.1.1 · 点击水波纹</div><div class="vx-stage"><button v-wave>点我</button><button v-wave="{ duration: 0.8 }">慢速波纹</button></div><div class="vx-row"><span class="vx-label">在按钮上点击看波纹</span></div></div>',
+    });
+  }
+
+  const app = createApp({
+    components: Object.assign({ Safe }, cards),
+    setup() {
+      const loaded = ['vue'];
+      if (ok.motionV) loaded.push('motion-v');
+      if (ok.vueuseMotion) loaded.push('@vueuse/motion');
+      if (ok.autoAnimate) loaded.push('auto-animate');
+      if (ok.anime) loaded.push('animejs');
+      if (ok.wave) loaded.push('v-wave');
+      const missing = [];
+      if (!ok.motionV) missing.push('motion-v');
+      if (!ok.vueuseMotion) missing.push('@vueuse/motion');
+      if (!ok.autoAnimate) missing.push('auto-animate');
+      if (!ok.anime) missing.push('animejs');
+      if (!ok.wave) missing.push('v-wave');
+      return { ok, loaded: loaded.join('、'), missing: missing.join('、') };
+    },
+    template: '<div><div class="vx-grid"><safe name="motion-v" :ready="ok.motionV"><motion-card /></safe><safe name="@vueuse/motion" :ready="ok.vueuseMotion"><vueuse-card /></safe><safe name="auto-animate" :ready="ok.autoAnimate"><animate-list-card /></safe><safe name="animejs" :ready="ok.anime"><anime-card /></safe><safe name="v-wave" :ready="ok.wave"><wave-card /></safe></div><div class="vx-status">已加载：{{ loaded }}<span v-if="missing">；未加载：{{ missing }}</span></div></div>',
+  });
+  if (ok.vueuseMotion && libs.vueuseMotion.MotionPlugin) app.use(libs.vueuseMotion.MotionPlugin);
+  if (ok.wave && libs.wave.default) app.use(libs.wave.default);
+  app.mount('#vx-root');
+}
+</script>
